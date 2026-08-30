@@ -1,21 +1,23 @@
-import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM
+from typing import Any
 
-def main():
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+
+def main() -> None:
     model_name = "sshleifer/tiny-gpt2"
 
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForCausalLM.from_pretrained(model_name)
+    tokenizer: Any = AutoTokenizer.from_pretrained(model_name)  # type: ignore[attr-defined]
+    model: Any = AutoModelForCausalLM.from_pretrained(model_name)  # type: ignore[attr-defined]
 
     model = model.to("cuda")
 
     prompt = "Hello, my name is"
 
-    inputs = tokenizer(prompt, return_tensors="pt")
-    inputs = {key: value.to("cuda") for key, value in inputs.items()}
+    inputs: Any = tokenizer(prompt, return_tensors="pt")  # type: ignore[attr-defined]
+    inputs = {key: value.to("cuda") for key, value in inputs.items()}  # type: ignore[attr-defined]
 
-    outputs = model.generate(**inputs, max_new_tokens=20)
+    outputs: Any = model.generate(**inputs, max_new_tokens=20)  # type: ignore[attr-defined]
 
-    print(tokenizer.decode(outputs[0]))
+    print(tokenizer.decode(outputs[0]))  # type: ignore[attr-defined]
 
 main()
